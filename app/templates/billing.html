@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Billing — Clinic System{% endblock %}
+{% block content %}
+<h1>Billing &amp; Local Payment Gateway</h1>
+
+{% if session['user']['role'] == 'admin' %}
+<h2>Create Bill</h2>
+<form method="POST" action="{{ url_for('billing.create_bill_form') }}" class="form-grid">
+  <div class="field">
+    <label for="appointment_id">Appointment</label>
+    <select id="appointment_id" name="appointment_id" required>
+      {% for a in appointments %}
+        <option value="{{ a.id }}">#{{ a.id }} — {{ a.patient_name }} with {{ a.doctor_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="base_amount">Base Amount (BDT)</label>
+    <input id="base_amount" name="base_amount" type="number" step="0.01" value="1000" required>
+  </div>
+  <div class="field">
+    <label for="discount_type">Discount (Strategy)</label>
+    <select id="discount_type" name="discount_type">
+      <option value="none">None (0%)</option>
+      <option value="student">Student (15%)</option>
+      <option value="senior">Senior (20%)</option>
+    </select>
+  </div>
+  <button type="submit">Create Bill</button>
+</form>
+{% endif %}
+
+<h2>Bills</h2>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Patient</th><th>Base</th><th>Discount</th><th>Final</th><th>Status</th><th>Ref</th><th>Pay</th></tr>
+  </thead>
+  <tbody>
+    {% for b in bills %}
+    <tr>
+      <td>{{ b.id }}</td>
+      <td>{{ b.patient_name }}</td>
+      <td>{{ "%.2f"|format(b.base_amount) }}</td>
+      <td>{{ b.discount_type }}</td>
+      <td><strong>{{ "%.2f"|format(b.final_amount) }}</strong></td>
+      <td><span class="badge {{ b.status }}">{{ b.status }}</span></td>
+      <td>{{ b.transaction_id or "—" }}</td>
+      <td>
+        {% if b.status == 'unpaid' %}
+        <form method="POST" action="{{ url_for('billing.pay_bill_form', bill_id=b.id) }}" class="inline">
+          <select name="payment_method">
+            <option value="cash">Cash</option>
+            <option value="card">Card (Local Gateway)</option>
+          </select>
+          <button type="submit">Pay</button>
+        </form>
+        {% else %}
+        Paid ({{ b.payment_method }})
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

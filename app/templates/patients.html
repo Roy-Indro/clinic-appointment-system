@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Patients — Clinic System{% endblock %}
+{% block content %}
+<h1>Patients</h1>
+
+{% if session['user']['role'] == 'admin' %}
+<h2>Add Patient</h2>
+<form method="POST" action="{{ url_for('patients.add_patient_form') }}" class="form-grid">
+  <div class="field">
+    <label for="p-name">Name</label>
+    <input id="p-name" name="name" required>
+  </div>
+  <div class="field">
+    <label for="p-age">Age</label>
+    <input id="p-age" name="age" type="number" min="1" required>
+  </div>
+  <div class="field">
+    <label for="p-phone">Phone</label>
+    <input id="p-phone" name="phone" required>
+  </div>
+  <button type="submit">Add Patient</button>
+</form>
+{% endif %}
+
+<h2>Patient List</h2>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Age</th><th>Phone</th>{% if session['user']['role'] == 'admin' %}<th>Edit</th>{% endif %}</tr>
+  </thead>
+  <tbody>
+    {% for p in patients %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.age }}</td>
+      <td>{{ p.phone }}</td>
+      {% if session['user']['role'] == 'admin' %}
+      <td>
+        <form method="POST" action="{{ url_for('patients.edit_patient_form', patient_id=p.id) }}" class="inline">
+          <input name="name" value="{{ p.name }}" size="12" required>
+          <input name="age" type="number" value="{{ p.age }}" style="width: 55px;" required>
+          <input name="phone" value="{{ p.phone }}" size="12" required>
+          <button type="submit" class="secondary">Save</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+# Python virtual environment and bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# SQLite database file (created automatically on first run)
+clinic.db
+*.db
+
+# Testing & coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

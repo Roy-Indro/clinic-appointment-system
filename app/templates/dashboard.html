@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Clinic System{% endblock %}
+{% block content %}
+<h1 id="dashboard-heading">Dashboard</h1>
+<p>Logged in as <strong>{{ user.full_name }}</strong> (Role: <code>{{ user.role }}</code>)</p>
+
+<div class="cards">
+  <div class="card"><strong>{{ stats.patients }}</strong>Patients</div>
+  <div class="card"><strong>{{ stats.doctors }}</strong>Doctors</div>
+  <div class="card"><strong>{{ stats.appointments }}</strong>Appointments</div>
+  <div class="card"><strong>{{ stats.bills }}</strong>Bills</div>
+</div>
+{% endblock %}

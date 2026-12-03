@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Doctors — Clinic System{% endblock %}
+{% block content %}
+<h1>Doctors</h1>
+
+{% if session['user']['role'] == 'admin' %}
+<h2>Add Doctor</h2>
+<form method="POST" action="{{ url_for('doctors.add_doctor_form') }}" class="form-grid">
+  <div class="field">
+    <label for="d-name">Name</label>
+    <input id="d-name" name="name" required>
+  </div>
+  <div class="field">
+    <label for="d-spec">Specialty</label>
+    <input id="d-spec" name="specialty" required>
+  </div>
+  <div class="field">
+    <label for="d-times">Available Times (comma-separated)</label>
+    <input id="d-times" name="available_times" placeholder="09:00,10:00,11:00" required>
+  </div>
+  <button type="submit">Add Doctor</button>
+</form>
+{% endif %}
+
+<h2>Doctor List &amp; Schedules</h2>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Specialty</th><th>Available Times</th>{% if session['user']['role'] in ['admin', 'doctor'] %}<th>Update Times</th>{% endif %}</tr>
+  </thead>
+  <tbody>
+    {% for d in doctors %}
+    <tr>
+      <td>{{ d.id }}</td>
+      <td>{{ d.name }}</td>
+      <td>{{ d.specialty }}</td>
+      <td>{{ d.available_times }}</td>
+      {% if session['user']['role'] in ['admin', 'doctor'] %}
+      <td>
+        <form method="POST" action="{{ url_for('doctors.update_times_form', doctor_id=d.id) }}" class="inline">
+          <input name="available_times" value="{{ d.available_times }}" size="18" required>
+          <button type="submit" class="secondary">Update</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

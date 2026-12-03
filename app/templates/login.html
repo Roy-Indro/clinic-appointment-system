@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login — Clinic System{% endblock %}
+{% block content %}
+<h1>Clinic Login</h1>
+
+<form method="POST" action="{{ url_for('auth.login_page') }}" id="login-form" style="max-width: 340px;">
+  <div class="field" style="margin-bottom: 12px;">
+    <label for="role">Login As</label>
+    <select id="role" name="role">
+      <option value="admin">Admin</option>
+      <option value="patient">Patient</option>
+      <option value="doctor">Doctor</option>
+    </select>
+  </div>
+  <div class="field" style="margin-bottom: 12px;">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required>
+  </div>
+  <div class="field" style="margin-bottom: 14px;">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+  </div>
+  <button type="submit" id="login-btn">Login</button>
+</form>
+{% endblock %}

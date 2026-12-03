@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Clinic System{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+    nav { background: #1e3a5f; color: #fff; padding: 12px 24px; display: flex; gap: 18px; align-items: center; }
+    nav a { color: #e2ecf7; text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    nav .brand { font-weight: 700; margin-right: auto; color: #fff; }
+    main { max-width: 960px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    h1, h2 { margin-top: 0; color: #1e3a5f; }
+    .flash { padding: 10px 14px; border-radius: 5px; margin-bottom: 16px; }
+    .flash.success { background: #dcfce7; color: #166534; }
+    .flash.error { background: #fee2e2; color: #991b1b; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+    form.inline { display: inline; }
+    .form-grid { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 20px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    input, select { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; }
+    button { padding: 8px 14px; background: #1e3a5f; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button.danger { background: #b91c1c; }
+    button.secondary { background: #475569; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 16px; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 16px; text-align: center; }
+    .card strong { font-size: 1.6rem; display: block; color: #1e3a5f; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.85rem; }
+    .badge.booked, .badge.paid { background: #dcfce7; color: #166534; }
+    .badge.cancelled, .badge.unpaid { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">Clinic System</span>
+    {% if session.get('user') %}
+      {% set role = session['user']['role'] %}
+      <a href="{{ url_for('auth.dashboard') }}">Dashboard</a>
+      {% if role in ['admin', 'doctor'] %}
+        <a href="{{ url_for('patients.patients_page') }}">Patients</a>
+      {% endif %}
+      <a href="{{ url_for('doctors.doctors_page') }}">Doctors</a>
+      <a href="{{ url_for('appointments.appointments_page') }}" id="nav-appointments">Appointments</a>
+      {% if role in ['admin', 'patient'] %}
+        <a href="{{ url_for('billing.billing_page') }}">Billing</a>
+      {% endif %}
+      <a href="{{ url_for('auth.logout') }}" id="nav-logout">Logout ({{ session['user']['username'] }} — {{ role }})</a>
+    {% endif %}
+  </nav>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
