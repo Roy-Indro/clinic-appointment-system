@@ -71,6 +71,7 @@ All 3 patterns are cleanly applied in `app/patterns/` and documented with a Merm
 ---
 
 ## Documentation Index
+- [docs/PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md) — **All-in-one Viva Guide** (Process Model, Design Patterns, Version Control, Testing, Swagger UI, code locations & run commands)
 - [docs/requirements.md](docs/requirements.md) — Functional/non-functional requirements & 6 user stories
 - [docs/ui_mockup.md](docs/ui_mockup.md) — Simple ASCII UI mock-ups
 - [docs/process_model.md](docs/process_model.md) — Agile (Scrum-lite) vs. Waterfall justification
