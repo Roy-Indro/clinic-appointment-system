@@ -6,14 +6,15 @@ A lightweight, well-commented university Software Engineering project (**RUET CS
 The codebase uses a simple 3-layer architecture (**`routes -> services -> database`**) so business rules are decoupled from web routes and SQLite queries:
 
 1. **Login (`auth`)** — Admin, Patient, and Doctor authentication with hashed passwords (`werkzeug.security`) and role-aware navigation.
-2. **Patients (`patients`)** — Add, view, and edit patient records.
+2. **Patients (`patients`)** — Add, view, search (`?q=...`), and edit patient records.
 3. **Doctors (`doctors`)** — Add doctors, view profiles, and set comma-separated available time slots.
 4. **Appointments (`appointments`)** — Book and cancel appointments with strict **double-booking prevention**.
 5. **Billing (`billing`)** — Generate bills with discount rules and pay locally using Cash or a local Fake Payment Gateway (no internet required).
 
-### Self-Learned Tool: Swagger / OpenAPI (`flasgger`) vs. Postman
-- Interactive API docs are auto-generated from Flask route docstrings at **`http://127.0.0.1:5000/apidocs`**.
-- **Why Swagger over Postman here:** Documentation stays version-controlled directly beside route code (single source of truth), requires zero desktop app setup for examiners, and exports a standard OpenAPI spec.
+### Self-Learned Tool: Swagger / OpenAPI (`flasgger` + `app/swagger.yml`) vs. Postman
+- Standalone OpenAPI YAML spec: [app/swagger.yml](app/swagger.yml) (also served live at **`http://127.0.0.1:5000/swagger.yml`**).
+- Interactive Swagger UI: **`http://127.0.0.1:5000/apidocs`**.
+- **Why Swagger over Postman here:** Documentation stays version-controlled directly beside route code (single source of truth), requires zero desktop app setup for examiners, and exports a standard OpenAPI YAML spec.
 
 ---
 
@@ -28,7 +29,8 @@ python run.py
 ```
 
 - **Web App:** http://127.0.0.1:5000
-- **Swagger API Docs:** http://127.0.0.1:5000/apidocs
+- **Swagger UI:** http://127.0.0.1:5000/apidocs
+- **Raw OpenAPI YAML:** http://127.0.0.1:5000/swagger.yml
 - **Optional manual re-seed:** `python seed.py`
 
 ### Local Troubleshooting
@@ -47,13 +49,13 @@ python run.py
 
 ## Running Tests & Coverage
 ```powershell
-# 1. Unit & integration tests with coverage summary (target: 70%+)
-pytest tests/unit --cov=app --cov-report=term-missing
+# 1. Unit & integration tests with coverage summary (33 tests, 91% coverage)
+pytest tests/unit --cov=app --cov-report=term-missing -v
 
-# 2. 3 Headless Selenium E2E tests (auto-starts Flask on localhost)
+# 2. Headless Selenium E2E tests (5 tests, auto-starts Flask on localhost)
 pytest tests/e2e -v
 
-# 3. Run all tests together
+# 3. Run all tests together (38 tests)
 pytest -v
 ```
 See the saved coverage report in [docs/test_report.md](docs/test_report.md).
