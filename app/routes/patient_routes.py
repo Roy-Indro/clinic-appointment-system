@@ -12,8 +12,9 @@ patient_bp = Blueprint("patients", __name__)
 @patient_bp.route("/patients", methods=["GET"])
 @login_required
 def patients_page():
-    patients = get_service("patient").list_patients()
-    return render_template("patients.html", patients=patients)
+    query = request.args.get("q", "").strip()
+    patients = get_service("patient").list_patients(query=query)
+    return render_template("patients.html", patients=patients, query=query)
 
 
 @patient_bp.route("/patients/add", methods=["POST"])
@@ -50,15 +51,22 @@ def edit_patient_form(patient_id: int):
 @patient_bp.route("/api/patients", methods=["GET"])
 def api_list_patients():
     """
-    List all patients
+    List or search patients
     ---
     tags:
       - Patients
+    parameters:
+      - in: query
+        name: q
+        type: string
+        required: false
+        description: Optional search term matching patient name or phone
     responses:
       200:
         description: List of patient records
     """
-    return jsonify(get_service("patient").list_patients()), 200
+    query = request.args.get("q", "").strip()
+    return jsonify(get_service("patient").list_patients(query=query)), 200
 
 
 @patient_bp.route("/api/patients", methods=["POST"])

@@ -129,6 +129,19 @@ class Database:
             rows = conn.execute("SELECT * FROM patients ORDER BY id").fetchall()
             return [dict(r) for r in rows]
 
+    def search_patients(self, query: str) -> List[Dict[str, Any]]:
+        pattern = f"%{query}%"
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT * FROM patients
+                WHERE LOWER(name) LIKE LOWER(?) OR phone LIKE ?
+                ORDER BY id
+                """,
+                (pattern, pattern),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
     def get_patient_by_id(self, patient_id: int) -> Optional[Dict[str, Any]]:
         with self._connect() as conn:
             row = conn.execute(
