@@ -8,7 +8,8 @@ Wires together:
 - Flasgger (Swagger/OpenAPI docs served at /apidocs)
 """
 
-from flask import Flask
+import os
+from flask import Flask, send_file
 from flasgger import Swagger
 
 from app.database import Database
@@ -43,19 +44,14 @@ def create_app(db_path: str = "clinic.db", auto_seed: bool = True) -> Flask:
         "billing": BillingService(db, payment_gateway=gateway),
     }
 
-    # Configure Swagger / OpenAPI docs at http://127.0.0.1:5000/apidocs
-    swagger_template = {
-        "swagger": "2.0",
-        "info": {
-            "title": "Clinic System API",
-            "description": (
-                "REST API for RUET CSE 3206 Clinic System "
-                "(Login, Patients, Doctors, Appointments, Billing)."
-            ),
-            "version": "1.0.0",
-        },
-    }
-    Swagger(app, template=swagger_template)
+    # Configure Swagger UI (/apidocs) loaded from app/swagger.yml
+    swagger_yml_path = os.path.join(os.path.dirname(__file__), "swagger.yml")
+    Swagger(app, template_file=swagger_yml_path)
+
+    @app.route("/swagger.yml")
+    def swagger_yaml_file():
+        """Serve the standalone OpenAPI YAML specification."""
+        return send_file(swagger_yml_path, mimetype="text/yaml")
 
     # Register all 5 module blueprints
     from app.routes.appointment_routes import appointment_bp
