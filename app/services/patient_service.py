@@ -11,7 +11,10 @@ class PatientService:
     def __init__(self, db: Any) -> None:
         self.db = db
 
-    def list_patients(self) -> List[Dict[str, Any]]:
+    def list_patients(self, query: str = "") -> List[Dict[str, Any]]:
+        cleaned = (query or "").strip()
+        if cleaned:
+            return self.db.search_patients(cleaned)
         return self.db.get_all_patients()
 
     def get_patient(self, patient_id: int) -> Optional[Dict[str, Any]]:

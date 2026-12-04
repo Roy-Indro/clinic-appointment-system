@@ -23,6 +23,13 @@
 {% endif %}
 
 <h2>Patient List</h2>
+<form method="GET" action="{{ url_for('patients.patients_page') }}" class="form-grid" style="margin-bottom: 12px;">
+  <div class="field">
+    <label for="patient-search">Search by Name or Phone</label>
+    <input id="patient-search" name="q" value="{{ query or '' }}" placeholder="e.g. Amina">
+  </div>
+  <button type="submit" class="secondary">Search</button>
+</form>
 <table>
   <thead>
     <tr><th>ID</th><th>Name</th><th>Age</th><th>Phone</th>{% if session['user']['role'] == 'admin' %}<th>Edit</th>{% endif %}</tr>
