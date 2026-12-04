@@ -2,12 +2,12 @@
 {% block title %}Dashboard — Clinic System{% endblock %}
 {% block content %}
 <h1 id="dashboard-heading">Dashboard</h1>
-<p>Logged in as <strong>{{ user.full_name }}</strong> (Role: <code>{{ user.role }}</code>)</p>
+<p>Welcome back, <strong>{{ user.full_name }}</strong> &mdash; signed in as <code>{{ user.role }}</code>.</p>
 
 <div class="cards">
-  <div class="card"><strong>{{ stats.patients }}</strong>Patients</div>
-  <div class="card"><strong>{{ stats.doctors }}</strong>Doctors</div>
-  <div class="card"><strong>{{ stats.appointments }}</strong>Appointments</div>
-  <div class="card"><strong>{{ stats.bills }}</strong>Bills</div>
+  <div class="card"><strong>{{ stats.patients }}</strong><span>Patients</span></div>
+  <div class="card"><strong>{{ stats.doctors }}</strong><span>Doctors</span></div>
+  <div class="card"><strong>{{ stats.appointments }}</strong><span>Appointments</span></div>
+  <div class="card"><strong>{{ stats.bills }}</strong><span>Bills</span></div>
 </div>
 {% endblock %}
