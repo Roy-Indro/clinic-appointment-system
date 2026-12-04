@@ -1,0 +1,132 @@
+swagger: "2.0"
+info:
+  title: Clinic System API
+  description: >
+    Interactive OpenAPI / Swagger specification for the RUET CSE 3206 Clinic System.
+    Covers all 5 modules: Auth, Patients, Doctors, Appointments, and Billing.
+  version: "1.1.0"
+basePath: "/"
+schemes:
+  - http
+consumes:
+  - application/json
+produces:
+  - application/json
+
+tags:
+  - name: Auth
+    description: Login for Admin, Patient, and Doctor roles
+  - name: Patients
+    description: Add, view, search, and edit patient records
+  - name: Doctors
+    description: Add doctors and manage available time slots
+  - name: Appointments
+    description: Book and cancel appointments (with double-booking prevention)
+  - name: Billing
+    description: Create bills (Strategy discounts) and pay (Factory + Adapter local gateway)
+
+definitions:
+  LoginRequest:
+    type: object
+    required: [username, password]
+    properties:
+      username:
+        type: string
+        example: admin
+      password:
+        type: string
+        example: admin123
+      role:
+        type: string
+        enum: [admin, patient, doctor]
+        example: admin
+
+  Patient:
+    type: object
+    required: [name, age, phone]
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        example: Rahim Uddin
+      age:
+        type: integer
+        example: 30
+      phone:
+        type: string
+        example: "01712-345678"
+
+  Doctor:
+    type: object
+    required: [name, specialty, available_times]
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        example: Dr. Tariq Hasan
+      specialty:
+        type: string
+        example: General Medicine
+      available_times:
+        type: string
+        example: "09:00,10:00,11:00"
+
+  Appointment:
+    type: object
+    required: [patient_id, doctor_id, appointment_date, time_slot]
+    properties:
+      id:
+        type: integer
+        example: 1
+      patient_id:
+        type: integer
+        example: 1
+      doctor_id:
+        type: integer
+        example: 1
+      appointment_date:
+        type: string
+        example: "2026-12-20"
+      time_slot:
+        type: string
+        example: "09:00"
+      status:
+        type: string
+        enum: [booked, cancelled]
+        example: booked
+
+  Bill:
+    type: object
+    required: [appointment_id, base_amount]
+    properties:
+      id:
+        type: integer
+        example: 1
+      appointment_id:
+        type: integer
+        example: 1
+      base_amount:
+        type: number
+        example: 1000
+      discount_type:
+        type: string
+        enum: [none, student, senior]
+        example: student
+      final_amount:
+        type: number
+        example: 850
+      status:
+        type: string
+        enum: [unpaid, paid]
+        example: unpaid
+
+  Error:
+    type: object
+    properties:
+      error:
+        type: string
+        example: Invalid input
